@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/ckeditor-content.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="page-breadcrumb">
+    <a href="/">{% if lang == 'ru' %}Главная{% elif lang == 'en' %}Home{% else %}Baş sahypa{% endif %}</a>
+    <span> / </span>
+    <a href="/news/">{% if lang == 'ru' %}Новости{% elif lang == 'en' %}News{% else %}Habarlar{% endif %}</a>
+    <span> / </span>
+    <span>{{ title|truncatechars:50 }}</span>
+  </div>
+
+  <div class="inner-layout">
+    <div class="inner-main">
+      <article class="article-detail">
+        {% if category %}
+        <div class="article-meta">
+          <span class="news-tag">{{ category }}</span>
+          <time class="news-date"> · {{ news.published_at|date:"d.m.Y" }}</time>
+          <span class="news-date"> · 👁 {{ news.views }}</span>
+        </div>
+        {% else %}
+        <div class="article-meta">
+          <time class="news-date">{{ news.published_at|date:"d.m.Y" }}</time>
+          <span class="news-date"> · 👁 {{ news.views }}</span>
+        </div>
+        {% endif %}
+
+        <h1 class="article-title">{{ title }}</h1>
+
+        {% if news.image %}
+        <div class="article-hero-img">
+          <img src="{{ news.image.url }}" alt="{{ title }}" class="article-img">
+        </div>
+        {% endif %}
+
+        <div class="article-content rich-content">
+          {{ content|safe }}
+        </div>
+      </article>
+
+      <!-- RELATED NEWS -->
+      {% if related %}
+      <div class="related-section">
+        <h3 class="related-title">
+          {% if lang == 'ru' %}Похожие новости{% elif lang == 'en' %}Related news{% else %}Meňzeş habarlar{% endif %}
+        </h3>
+        <div class="news-grid related-grid">
+          {% for r in related %}
+          <article class="news-card">
+            <a href="/news/{{ r.obj.pk }}/" class="news-card-link">
+              {% if r.obj.image %}
+              <div class="news-img-wrap">
+                <img src="{{ r.obj.image.url }}" alt="{{ r.title }}" class="news-img" loading="lazy">
+              </div>
+              {% else %}
+              <div class="news-img-placeholder"><span>📰</span></div>
+              {% endif %}
+              <div class="news-card-body">
+                <time class="news-date">{{ r.obj.published_at|date:"d.m.Y" }}</time>
+                <h3 class="news-card-title">{{ r.title }}</h3>
+              </div>
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="inner-sidebar">
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">
+          {% if lang == 'ru' %}Все новости{% elif lang == 'en' %}All news{% else %}Ähli habarlar{% endif %}
+        </h3>
+        <a href="/news/" class="sidebar-btn">
+          {% if lang == 'ru' %}← Назад{% elif lang == 'en' %}← Back{% else %}← Yzyna{% endif %}
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

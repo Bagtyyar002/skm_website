@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+{% if active_banner %}
+<section class="hero-section" {% if active_banner.image %}style="background-image: linear-gradient(135deg, rgba(10,50,20,0.92) 0%, rgba(26,94,42,0.85) 50%, rgba(13,122,74,0.88) 100%), url('{{ active_banner.image.url }}'); background-size: cover; background-position: center;"{% endif %}>
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-year-badge">2025</div>
+    <h2 class="hero-title">{{ active_banner.title }}</h2>
+    {% if active_banner.subtitle %}
+    <p class="hero-subtitle">{{ active_banner.subtitle }}</p>
+    {% endif %}
+  </div>
+  <div class="hero-emblem">
+    <div class="hero-seal">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" stroke="rgba(212,160,23,0.7)" stroke-width="3"/>
+        <circle cx="60" cy="60" r="46" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <path d="M60 18 C80 38 80 82 60 102 C40 82 40 38 60 18Z" fill="rgba(255,255,255,0.12)"/>
+        <circle cx="60" cy="60" r="22" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+        <text x="60" y="55" text-anchor="middle" fill="white" font-size="7" font-weight="700">HALKARA</text>
+        <text x="60" y="65" text-anchor="middle" fill="white" font-size="6">PARAHATÇYLYK</text>
+        <text x="60" y="74" text-anchor="middle" fill="#d4a017" font-size="6">2025</text>
+      </svg>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="hero-section hero-default">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-year-badge">2025</div>
+    <h2 class="hero-title">Halkara parahatçylyk<br>we ynanyşmak ýyly</h2>
+  </div>
+</section>
+{% endif %}
+
+<!-- NEWS SECTION -->
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      {% if lang == 'ru' %}Новости{% elif lang == 'en' %}News{% else %}Täzelikler{% endif %}
+    </h2>
+    <a href="/news/" class="section-more">
+      {% if lang == 'ru' %}Все новости →{% elif lang == 'en' %}All news →{% else %}Ählisi →{% endif %}
+    </a>
+  </div>
+
+  {% if news_list %}
+  <div class="news-grid">
+    {% for item in news_list %}
+    <article class="news-card">
+      <a href="/news/{{ item.obj.pk }}/" class="news-card-link">
+        {% if item.obj.image %}
+        <div class="news-img-wrap">
+          <img src="{{ item.obj.image.url }}" alt="{{ item.title }}" class="news-img" loading="lazy">
+        </div>
+        {% else %}
+        <div class="news-img-placeholder">
+          <span>📰</span>
+        </div>
+        {% endif %}
+        <div class="news-card-body">
+          {% if item.category %}
+          <span class="news-tag">{{ item.category }}</span>
+          {% endif %}
+          <time class="news-date" datetime="{{ item.obj.published_at|date:'Y-m-d' }}">
+            {{ item.obj.published_at|date:"d.m.Y" }}
+          </time>
+          <h3 class="news-card-title">{{ item.title }}</h3>
+          {% if item.summary %}
+          <p class="news-card-summary">{{ item.summary|truncatechars:120 }}</p>
+          {% endif %}
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-msg">
+    {% if lang == 'ru' %}Новостей пока нет.{% elif lang == 'en' %}No news yet.{% else %}Habar ýok.{% endif %}
+  </p>
+  {% endif %}
+</section>
+
+<!-- VIDEOS SECTION -->
+{% if video_list %}
+<section class="home-section home-section-alt">
+  <div class="section-header">
+    <h2 class="section-title">
+      {% if lang == 'ru' %}Видео{% elif lang == 'en' %}Videos{% else %}Wideolar{% endif %}
+    </h2>
+    <a href="/videos/" class="section-more">
+      {% if lang == 'ru' %}Все видео →{% elif lang == 'en' %}All videos →{% else %}Ählisi →{% endif %}
+    </a>
+  </div>
+  <div class="video-grid">
+    {% for item in video_list %}
+    <a href="/videos/{{ item.obj.pk }}/" class="video-card">
+      {% if item.obj.thumbnail %}
+      <div class="video-thumb-wrap">
+        <img src="{{ item.obj.thumbnail.url }}" alt="{{ item.title }}" class="video-thumb">
+        <span class="video-play-btn">▶</span>
+      </div>
+      {% else %}
+      <div class="video-thumb-placeholder">
+        <span class="video-play-btn">▶</span>
+      </div>
+      {% endif %}
+      <div class="video-card-body">
+        <h3 class="video-card-title">{{ item.title }}</h3>
+        <time class="news-date">{{ item.obj.published_at|date:"d.m.Y" }}</time>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

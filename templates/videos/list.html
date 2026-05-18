@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="page-breadcrumb">
+    <a href="/">{% if lang == 'ru' %}Главная{% elif lang == 'en' %}Home{% else %}Baş sahypa{% endif %}</a>
+    <span> / </span>
+    <span>{% if lang == 'ru' %}Видео{% elif lang == 'en' %}Videos{% else %}Wideolar{% endif %}</span>
+  </div>
+
+  <h1 class="inner-page-title" style="padding:0 24px 16px">
+    {% if lang == 'ru' %}Видео{% elif lang == 'en' %}Videos{% else %}Wideolar{% endif %}
+  </h1>
+
+  {% if video_data %}
+  <div class="video-grid video-grid-full">
+    {% for item in video_data %}
+    <a href="/videos/{{ item.obj.pk }}/" class="video-card">
+      {% if item.obj.thumbnail %}
+      <div class="video-thumb-wrap">
+        <img src="{{ item.obj.thumbnail.url }}" alt="{{ item.title }}" class="video-thumb">
+        <span class="video-play-btn">▶</span>
+      </div>
+      {% else %}
+      <div class="video-thumb-placeholder"><span class="video-play-btn">▶</span></div>
+      {% endif %}
+      <div class="video-card-body">
+        <h3 class="video-card-title">{{ item.title }}</h3>
+        <div class="news-date">{{ item.obj.published_at|date:"d.m.Y" }} · 👁 {{ item.obj.views }}</div>
+        {% if item.description %}
+        <p class="news-card-summary">{{ item.description|truncatechars:100 }}</p>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">‹</a>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+    <a href="?page={{ num }}"
+       class="page-btn {% if page_obj.number == num %}page-current{% endif %}">{{ num }}</a>
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="page-btn">›</a>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="empty-msg" style="padding:40px 24px">
+    {% if lang == 'ru' %}Видео пока нет.{% elif lang == 'en' %}No videos yet.{% else %}Wideo ýok.{% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

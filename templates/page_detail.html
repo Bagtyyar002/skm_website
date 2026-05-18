@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="inner-page">
+  <div class="page-breadcrumb">
+    <a href="/">{% if lang == 'ru' %}Главная{% elif lang == 'en' %}Home{% else %}Baş sahypa{% endif %}</a>
+    <span> / </span>
+    <span>{{ title }}</span>
+  </div>
+  <div class="inner-layout">
+    <div class="inner-main">
+      <h1 class="inner-page-title">{{ title }}</h1>
+      <div class="article-content rich-content">{{ content|safe }}</div>
+    </div>
+    <aside class="inner-sidebar">
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">
+          {% if lang == 'ru' %}Навигация{% elif lang == 'en' %}Navigation{% else %}Nawigasiýa{% endif %}
+        </h3>
+        <ul class="sidebar-list">
+          {% for item in menu_items %}
+          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

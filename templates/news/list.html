@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="page-breadcrumb">
+    <a href="/">{% if lang == 'ru' %}Главная{% elif lang == 'en' %}Home{% else %}Baş sahypa{% endif %}</a>
+    <span> / </span>
+    <span>{% if lang == 'ru' %}Новости{% elif lang == 'en' %}News{% else %}Habarlar{% endif %}</span>
+  </div>
+
+  <div class="inner-layout">
+    <div class="inner-main">
+      <h1 class="inner-page-title">
+        {% if lang == 'ru' %}Новости{% elif lang == 'en' %}News{% else %}Habarlar{% endif %}
+      </h1>
+
+      {% if news_data %}
+      <div class="news-grid news-grid-full">
+        {% for item in news_data %}
+        <article class="news-card">
+          <a href="/news/{{ item.obj.pk }}/" class="news-card-link">
+            {% if item.obj.image %}
+            <div class="news-img-wrap">
+              <img src="{{ item.obj.image.url }}" alt="{{ item.title }}" class="news-img" loading="lazy">
+            </div>
+            {% else %}
+            <div class="news-img-placeholder"><span>📰</span></div>
+            {% endif %}
+            <div class="news-card-body">
+              {% if item.category %}<span class="news-tag">{{ item.category }}</span>{% endif %}
+              <time class="news-date">{{ item.obj.published_at|date:"d.m.Y" }}</time>
+              <h3 class="news-card-title">{{ item.title }}</h3>
+              {% if item.summary %}
+              <p class="news-card-summary">{{ item.summary|truncatechars:120 }}</p>
+              {% endif %}
+            </div>
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+
+      <!-- PAGINATION -->
+      {% if page_obj.has_other_pages %}
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">‹</a>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+        <a href="?page={{ num }}"
+           class="page-btn {% if page_obj.number == num %}page-current{% endif %}">{{ num }}</a>
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="page-btn">›</a>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% else %}
+      <p class="empty-msg">
+        {% if lang == 'ru' %}Новостей пока нет.{% elif lang == 'en' %}No news yet.{% else %}Habar ýok.{% endif %}
+      </p>
+      {% endif %}
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="inner-sidebar">
+      {% if categories %}
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">
+          {% if lang == 'ru' %}Категории{% elif lang == 'en' %}Categories{% else %}Kategoriýalar{% endif %}
+        </h3>
+        <ul class="sidebar-list">
+          <li><a href="/news/" class="{% if not active_cat %}sidebar-active{% endif %}">
+            {% if lang == 'ru' %}Все{% elif lang == 'en' %}All{% else %}Ählisi{% endif %}
+          </a></li>
+          {% for cat in categories %}
+          <li>
+            <a href="/news/?category={{ cat.obj.slug }}"
+               class="{% if active_cat == cat.obj %}sidebar-active{% endif %}">
+              {{ cat.name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

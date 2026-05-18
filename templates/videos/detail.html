@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="page-breadcrumb">
+    <a href="/">{% if lang == 'ru' %}Главная{% elif lang == 'en' %}Home{% else %}Baş sahypa{% endif %}</a>
+    <span> / </span>
+    <a href="/videos/">{% if lang == 'ru' %}Видео{% elif lang == 'en' %}Videos{% else %}Wideolar{% endif %}</a>
+    <span> / </span>
+    <span>{{ title|truncatechars:50 }}</span>
+  </div>
+
+  <div class="inner-layout">
+    <div class="inner-main">
+      <article class="article-detail">
+        <div class="article-meta">
+          <time class="news-date">{{ video.published_at|date:"d.m.Y" }}</time>
+          <span class="news-date"> · 👁 {{ video.views }}</span>
+        </div>
+        <h1 class="article-title">{{ title }}</h1>
+
+        <!-- VIDEO PLAYER -->
+        <div class="video-player-wrap">
+          <video controls class="video-player" preload="metadata"
+                 {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}>
+            <source src="{{ video.file.url }}">
+            <p>
+              {% if lang == 'ru' %}Ваш браузер не поддерживает видео.
+              {% elif lang == 'en' %}Your browser does not support video.
+              {% else %}Brauzer wideo goldamaýar.{% endif %}
+              <a href="{{ video.file.url }}">
+                {% if lang == 'ru' %}Скачать{% elif lang == 'en' %}Download{% else %}Ýükle{% endif %}
+              </a>
+            </p>
+          </video>
+        </div>
+
+        {% if description %}
+        <div class="article-content">
+          <p>{{ description }}</p>
+        </div>
+        {% endif %}
+      </article>
+
+      {% if related %}
+      <div class="related-section">
+        <h3 class="related-title">
+          {% if lang == 'ru' %}Другие видео{% elif lang == 'en' %}More videos{% else %}Beýleki wideolar{% endif %}
+        </h3>
+        <div class="video-grid related-grid">
+          {% for r in related %}
+          <a href="/videos/{{ r.obj.pk }}/" class="video-card">
+            {% if r.obj.thumbnail %}
+            <div class="video-thumb-wrap">
+              <img src="{{ r.obj.thumbnail.url }}" alt="{{ r.title }}" class="video-thumb">
+              <span class="video-play-btn">▶</span>
+            </div>
+            {% else %}
+            <div class="video-thumb-placeholder"><span class="video-play-btn">▶</span></div>
+            {% endif %}
+            <div class="video-card-body">
+              <h3 class="video-card-title">{{ r.title }}</h3>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="inner-sidebar">
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">
+          {% if lang == 'ru' %}Все видео{% elif lang == 'en' %}All videos{% else %}Ähli wideolar{% endif %}
+        </h3>
+        <a href="/videos/" class="sidebar-btn">
+          {% if lang == 'ru' %}← Назад{% elif lang == 'en' %}← Back{% else %}← Yzyna{% endif %}
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
